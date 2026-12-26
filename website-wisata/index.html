@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f8f3" />
+    <meta name="description" content="Jelajahi pantai, pulau, dan pengalaman budaya terbaik di Kolaka Utara. Temukan destinasi dan rencanakan perjalananmu bersama Pesona Kolaka Utara." />
+    <meta property="og:title" content="Pesona Kolaka Utara — Temukan sisi lain Sulawesi Tenggara" />
+    <meta property="og:description" content="Pantai sunyi, pulau tropis, dan cerita lokal menunggu untuk kamu temukan." />
+    <meta property="og:type" content="website" />
+    <title>Pesona Kolaka Utara — Temukan sisi lain Sulawesi Tenggara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <a class="brand" href="#top" aria-label="Pesona Kolaka Utara, beranda">
+        <span class="brand-mark" aria-hidden="true">PK</span>
+        <span class="brand-name">pesona<span>kolut</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
+        <a href="#destinasi">Destinasi</a>
+        <a href="#paket">Paket wisata</a>
+        <a href="#tips">Tips perjalanan</a>
+        <a href="#galeri">Galeri</a>
+        <a class="nav-cta" href="#paket">Rencanakan liburan <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-image" src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=85" alt="Ombak tenang di pantai tropis saat matahari terbenam" fetchpriority="high" />
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow hero-eyebrow"><span></span> Sulawesi Tenggara, Indonesia</p>
+          <h1 id="hero-title">Temukan sisi lain<br /><em>Kolaka Utara.</em></h1>
+          <p class="hero-copy">Pantai sunyi, pulau tropis, dan cerita lokal yang tinggal selangkah dari petualanganmu.</p>
+          <a class="button button-light" href="#destinasi">Jelajahi destinasi <span aria-hidden="true">↘</span></a>
+          <form class="hero-search" role="search" action="#destinasi">
+            <label class="sr-only" for="hero-search-input">Cari destinasi atau pengalaman</label>
+            <span aria-hidden="true">⌕</span><input id="hero-search-input" type="search" placeholder="Cari pantai, pulau, kuliner..." autocomplete="off" />
+            <button type="submit" aria-label="Cari destinasi">↗</button>
+          </form>
+        </div>
+        <div class="hero-note"><span class="note-line"></span><span>Perjalanan terasa lebih dekat di sini</span></div>
+        <div class="hero-count"><strong>04°</strong><span>Lintang selatan<br />120° Bujur timur</span></div>
+      </section>
+
+      <section class="intro section-wrap" aria-label="Tentang Kolaka Utara">
+        <p class="eyebrow">Ada yang berbeda di sini</p>
+        <p class="intro-copy">Di antara laut biru dan perbukitan hijau, <em>Kolaka Utara mengajakmu</em> menikmati perjalanan dengan ritme yang lebih pelan.</p>
+        <a class="text-link" href="#cerita">Kenali daerahnya <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="destinations section-wrap" id="destinasi">
+        <div class="section-heading">
+          <div><p class="eyebrow">Mulai dari sini</p><h2>Tempat yang bikin<br /><em>ingin kembali.</em></h2></div>
+          <p class="section-aside">Temukan tempat singgah favoritmu—dari garis pantai yang tenang sampai sudut alam yang belum ramai.</p>
+        </div>
+        <div class="discovery-bar">
+          <div class="filter-list" role="group" aria-label="Filter kategori destinasi">
+            <button class="filter-chip is-active" type="button" data-category="Semua" aria-pressed="true">Semua</button>
+            <button class="filter-chip" type="button" data-category="Pantai" aria-pressed="false">Pantai</button>
+            <button class="filter-chip" type="button" data-category="Pulau" aria-pressed="false">Pulau</button>
+            <button class="filter-chip" type="button" data-category="Alam" aria-pressed="false">Alam</button>
+            <button class="filter-chip" type="button" data-category="Budaya" aria-pressed="false">Budaya</button>
+            <button class="filter-chip" type="button" data-category="Kuliner" aria-pressed="false">Kuliner</button>
+          </div>
+          <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Cari destinasi</span><input id="destination-search" type="search" placeholder="Cari tempat..." autocomplete="off" /></label>
+        </div>
+        <div class="destination-grid" id="destination-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>Belum ada destinasi yang cocok. Coba kata kunci lain.</p>
+      </section>
+
+      <section class="quote-band" aria-label="Tentang perjalanan">
+        <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=2000&q=80" alt="Perahu kecil di perairan tropis yang jernih" loading="lazy" />
+        <div class="quote-overlay"></div>
+        <div class="quote-content"><p class="eyebrow">Bukan cuma tempat</p><p>“Yang dibawa pulang dari perjalanan sering kali adalah <em>rasa yang tertinggal.</em>”</p><span>— Catatan perjalanan Kolaka Utara</span></div>
+      </section>
+
+      <section class="packages section-wrap" id="paket">
+        <div class="section-heading package-heading">
+          <div><p class="eyebrow">Perjalanan tanpa repot</p><h2>Waktumu, <em>caramu.</em></h2></div>
+          <p class="section-aside">Pilih durasi yang pas. Kami bantu siapkan perjalanan, kamu tinggal menikmati setiap momen.</p>
+        </div>
+        <div class="package-grid">
+          <article class="package-card package-featured">
+            <div class="package-top"><span class="package-tag">Paling dipilih</span><span class="package-duration">2 hari · 1 malam</span></div>
+            <h3>Ritme pesisir</h3><p>Hari santai di pantai, senja di tepi laut, dan pagi tanpa terburu-buru.</p>
+            <ul><li>Transportasi lokal</li><li>Penginapan 1 malam</li><li>Pemandu perjalanan</li></ul>
+            <div class="package-bottom"><div><span>Mulai dari</span><strong>Rp 850.000 <small>/ orang</small></strong></div><a class="round-link whatsapp-link" data-message="Halo, saya tertarik dengan Paket Ritme Pesisir 2 hari 1 malam." href="#" aria-label="Pesan Paket Ritme Pesisir via WhatsApp">↗</a></div>
+          </article>
+          <article class="package-card">
+            <div class="package-top"><span class="package-tag tag-light">Jelajah lebih jauh</span><span class="package-duration">3 hari · 2 malam</span></div>
+            <h3>Jejak Kolut</h3><p>Gabungkan pantai, pulau, dan cerita lokal dalam satu perjalanan.</p>
+            <ul><li>Transportasi lokal</li><li>Penginapan 2 malam</li><li>Tur pulau & kuliner</li></ul>
+            <div class="package-bottom"><div><span>Mulai dari</span><strong>Rp 1.450.000 <small>/ orang</small></strong></div><a class="round-link whatsapp-link" data-message="Halo, saya tertarik dengan Paket Jejak Kolut 3 hari 2 malam." href="#" aria-label="Pesan Paket Jejak Kolut via WhatsApp">↗</a></div>
+          </article>
+        </div>
+        <p class="package-footnote">Harga dan ketersediaan dapat berubah sesuai tanggal perjalanan.</p>
+      </section>
+
+      <section class="story-section" id="cerita">
+        <div class="story-image"><img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1200&q=80" alt="Perahu nelayan bersandar di kampung pesisir" loading="lazy" /><span class="image-caption">Pagi di pesisir Kolaka Utara</span></div>
+        <div class="story-copy"><p class="eyebrow">Pelan-pelan, lebih terasa</p><h2>Setiap tempat punya<br /><em>ceritanya sendiri.</em></h2><p>Bangun lebih pagi untuk melihat perahu nelayan berangkat. Sapa warga yang kamu temui. Cicipi hasil laut yang baru tiba. Di sini, pengalaman terbaik sering datang dari hal-hal sederhana.</p><a class="text-link" href="#galeri">Lihat cerita dalam foto <span aria-hidden="true">↗</span></a></div>
+      </section>
+
+      <section class="travel-tips section-wrap" id="tips">
+        <div class="section-heading tips-heading"><div><p class="eyebrow">Catatan kecil sebelum berangkat</p><h2>Perjalanan nyaman<br /><em>dimulai dari sini.</em></h2></div><p class="section-aside">Hal sederhana yang bikin waktu di Kolaka Utara terasa lebih tenang dan menyenangkan.</p></div>
+        <div class="tips-grid">
+          <article class="tip-card"><span class="tip-number">01</span><span class="tip-icon" aria-hidden="true">☼</span><h3>Pilih waktu yang pas</h3><p>Pagi dan sore biasanya lebih nyaman untuk beraktivitas di luar ruangan. Cek cuaca sebelum berangkat.</p></article>
+          <article class="tip-card"><span class="tip-number">02</span><span class="tip-icon" aria-hidden="true">⌁</span><h3>Bawa uang tunai</h3><p>Siapkan uang kecil untuk warung, parkir, atau kontribusi lokal. Sinyal dan pembayaran digital bisa berbeda tiap lokasi.</p></article>
+          <article class="tip-card"><span class="tip-number">03</span><span class="tip-icon" aria-hidden="true">♡</span><h3>Ikuti ritme setempat</h3><p>Sapa warga, tanyakan akses terbaru, dan minta izin sebelum mengambil foto. Perjalanan terasa lebih dekat begitu.</p></article>
+        </div>
+      </section>
+
+      <section class="gallery section-wrap" id="galeri">
+        <div class="section-heading gallery-heading"><div><p class="eyebrow">Sedikit intip suasananya</p><h2>Kolaka Utara, <em>dalam bingkai.</em></h2></div><span class="gallery-count">01 — 06</span></div>
+        <div class="gallery-grid">
+          <button class="gallery-item gallery-large" type="button" data-full="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1800&q=90" aria-label="Perbesar foto ombak di pantai"><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1100&q=80" alt="Ombak lembut menyentuh pantai berpasir" loading="lazy" /></button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1800&q=90" aria-label="Perbesar foto perahu di laut"><img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=700&q=80" alt="Perahu di atas air laut berwarna biru" loading="lazy" /></button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1800&q=90" aria-label="Perbesar foto kampung pesisir"><img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=700&q=80" alt="Kehidupan sehari-hari di tepi pantai" loading="lazy" /></button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1506953823976-52e1fdc0149a?auto=format&fit=crop&w=1800&q=90" aria-label="Perbesar foto pulau tropis"><img src="https://images.unsplash.com/photo-1506953823976-52e1fdc0149a?auto=format&fit=crop&w=700&q=80" alt="Pulau hijau kecil dikelilingi laut tropis" loading="lazy" /></button>
+          <button class="gallery-item gallery-tall" type="button" data-full="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=90" aria-label="Perbesar foto pegunungan"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80" alt="Perbukitan dan pegunungan hijau di kejauhan" loading="lazy" /></button>
+          <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=90" aria-label="Perbesar foto pemandangan alam"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="Pemandangan alam terbuka di bawah cahaya pagi" loading="lazy" /></button>
+        </div>
+      </section>
+
+      <section class="testimonial">
+        <div class="testimonial-mark" aria-hidden="true">“</div><p>Perjalanan yang menyenangkan itu kadang bukan soal seberapa banyak tempat yang dikunjungi, tapi <em>seberapa hadir kita di dalamnya.</em></p><div class="testimonial-person"><span class="avatar">PK</span><span><strong>Contoh ulasan wisatawan</strong><small>Ganti dengan testimoni asli</small></span></div><div class="testimonial-arrows" aria-hidden="true"><span>←</span><span>→</span></div>
+      </section>
+
+      <section class="final-cta"><div><p class="eyebrow">Ada tempat baru untuk ditemukan</p><h2>Yuk, rencanakan<br /><em>perjalananmu.</em></h2></div><a class="button button-dark whatsapp-link" data-message="Halo, saya ingin merencanakan liburan ke Kolaka Utara." href="#">Mulai ngobrol <span aria-hidden="true">↗</span></a></section>
+    </main>
+
+    <footer class="site-footer" id="kontak">
+      <div class="footer-main"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">PK</span><span class="brand-name">pesona<span>kolut</span></span></a><p>Cerita perjalanan, inspirasi destinasi, dan sedikit alasan untuk berlama-lama di Kolaka Utara.</p><a class="footer-contact whatsapp-link" data-message="Halo Pesona Kolaka Utara!" href="#">Hubungi kami di WhatsApp <span aria-hidden="true">↗</span></a></div>
+      <div class="footer-links"><div><span class="footer-label">Jelajahi</span><a href="#destinasi">Destinasi</a><a href="#paket">Paket wisata</a><a href="#galeri">Galeri</a></div><div><span class="footer-label">Temukan kami</span><a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://youtube.com/" target="_blank" rel="noreferrer">YouTube ↗</a><a href="#kontak">Kontak</a></div></div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Pesona Kolaka Utara</span><span>Dirancang untuk perjalanan yang terasa dekat.</span><a href="#top">Kembali ke atas ↑</a></div>
+    </footer>
+
+    <dialog class="destination-dialog" id="destination-dialog" aria-labelledby="dialog-title"><button class="dialog-close" type="button" aria-label="Tutup detail">×</button><div class="dialog-content" id="dialog-content"></div></dialog>
+    <dialog class="lightbox-dialog" id="lightbox-dialog" aria-label="Foto galeri"><button class="lightbox-close" type="button" aria-label="Tutup foto">×</button><img id="lightbox-image" alt="" /></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
